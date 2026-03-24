@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#1a102c" />
+    <meta name="description" content="Live Vinted listings for resellers — prices, totals, and deal scores, refreshed every few minutes." />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="apple-touch-icon" href="/icon.svg" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href="/styles.css" />
+    <title>Vinted Steal Radar</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>Vinted Steal Radar</h1>
+      <div class="topbar-actions">
+        <button id="installBtn" class="btn hidden">Install App</button>
+        <button id="refreshBtn" class="btn">Refresh now</button>
+      </div>
+    </header>
+
+    <section class="status-card">
+      <p><strong>Source:</strong> <span id="source">loading...</span></p>
+      <p><strong>Last update:</strong> <span id="lastUpdated">-</span></p>
+      <p><strong>Server refresh:</strong> every <span id="intervalMins">5</span> minutes</p>
+      <p id="errorText" class="error hidden"></p>
+    </section>
+
+    <main>
+      <p id="loadingHint" class="loading-hint">Loading listings…</p>
+      <div id="emptyState" class="empty hidden">
+        <h2>No listings yet</h2>
+        <p>The server is connecting to Vinted. If this persists, check logs or your deployment region.</p>
+        <button type="button" class="btn" id="emptyRetryBtn">Try refresh</button>
+      </div>
+      <div id="listings" class="grid"></div>
+    </main>
+
+    <template id="cardTemplate">
+      <article class="card">
+        <div class="image-wrap">
+          <img class="item-image" alt="Listing image" />
+        </div>
+        <div class="card-body">
+          <p class="badge">DEAL SCORE <span class="score"></span></p>
+          <p class="badge-hint">Higher = better listing-to-total ratio + interest</p>
+          <h2 class="title"></h2>
+          <p class="meta"></p>
+          <div class="prices">
+            <div class="price-line">
+              <span class="lbl">Listing</span>
+              <span class="price val"></span>
+            </div>
+            <div class="price-line">
+              <span class="lbl">Total (incl. buyer protection)</span>
+              <span class="full-price val"></span>
+            </div>
+            <div class="price-line fee-line">
+              <span class="lbl">Est. buyer protection</span>
+              <span class="fee val"></span>
+            </div>
+          </div>
+          <p class="stats"><span class="favourites"></span> · <span class="views"></span></p>
+          <p class="seller"></p>
+          <a class="link" target="_blank" rel="noopener noreferrer">Open on Vinted</a>
+        </div>
+      </article>
+    </template>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
